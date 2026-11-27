@@ -7,12 +7,71 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="app-wrapper">
-        <nav></nav>
-        <header>
-
-        </header>
+    <div id="loading">
+      <div class="loading-box horizontal">
+        <div class="loading-div left">
+          <img
+            src="./assets/hufflepuff.png"
+            class="loading-item hufflepuff"
+            alt=""
+          />
+        </div>
+        <div class="loading-div right">
+          <img
+            src="./assets/ravenclaw.png"
+            class="loading-item ravenclaw"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="loading-box vertical">
+        <div class="loading-div top">
+          <img
+            src="./assets/gryffindor.png"
+            class="loading-item gryffindor"
+            alt=""
+          />
+        </div>
+        <div class="loading-div bottom">
+          <img
+            src="./assets/slytherin.png"
+            class="loading-item slytherin"
+            alt=""
+          />
+        </div>
+      </div>
+      <div class="loading-image">
+        <img src="./assets/snitch.png" class="loading" id="snitch" alt="" />
+      </div>
     </div>
+    <div class="app-wrapper">
+      <nav></nav>
+      <header>
+        <div class="hero-wrapper">
+          <div class="hero-background"></div>
+          <div class="hero"></div>
+          <div class="hero-items">
+            <div class="items-wrapper">
+              <img
+                src="./assets/snitch.png"
+                class="item-img"
+                id="snitch"
+                alt=""
+              />
+              <!-- <img src="./assets/logo.png" class="item-img" id="logo" alt="" /> -->
+              <img
+                src="./assets/hogwarts.png"
+                class="item-img"
+                id="hogwarts"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+      <main></main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
