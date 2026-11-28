@@ -34,3 +34,12 @@ gsap.to(".loading-snitch", {
   repeat: -1,
   yoyo: true,
 });
+
+
+import potterMovies from "./scripts/movieData.js";
+async function getData() {
+  const data = await potterMovies()
+  console.log(data)
+}
+
+getData()
