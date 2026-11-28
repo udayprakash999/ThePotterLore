@@ -28,3 +28,9 @@ loadingTimeline.to(
   },
   "<",
 );
+gsap.to(".loading-snitch", {
+  scale: 1.2,
+  duration: 0.5,
+  repeat: -1,
+  yoyo: true,
+});

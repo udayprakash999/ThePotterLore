@@ -1,4 +1,22 @@
 main {
   width: 100%;
-  min-height: 200vh;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+.main-background {
+  position:  absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: url('../assets/poster.jpg');
+  z-index: 0;
+}
+.main-wrapper{
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  overflow-y: auto; 
 }
