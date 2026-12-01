@@ -33,8 +33,8 @@ section.spellSection {
   height: 100%;
   width: 100%;
   display: flex;
-  gap: 1rem;
   flex-direction: column;
+  padding: 1rem;
 }
 .spellIntro {
   width: 100%;
@@ -100,4 +100,70 @@ section.spellSection {
 .spellLink {
   font-family: var(--magic);
   color: var(--accent);
+}
+
+/* Movies section */
+.movieSection {
+  width: 100%;
+  margin-top: 5vh;
+}
+.movieSection .section-heading {
+  width: 100%;
+}
+.movieSection .section-heading h4 {
+  font-family: var(--magic);
+  color: var(--accent);
+  font-size: 3rem;
+}
+#movieContainer {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.movieCard {
+  width: 25%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding: 0 1rem;
+}
+.movieProfile {
+  width: 100%;
+  position: relative;
+}
+.movieTag {
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  padding: 0.5rem 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+}
+.moviePoster {
+  width: 100%;
+  overflow: hidden;
+}
+.moviePoster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: all 0.5s ease;
+}
+.moviePoster img:hover{
+  scale: 1.1;
+  opacity: 0.6;
+}
+.movieInfo{
+  width: 80%;
+}
+.movieInfo h3{
+  font-size: 1rem;
+  font-weight: 400;
+}
+.movieInfo span{
+  font-size: 0.75rem;
 }

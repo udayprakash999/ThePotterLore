@@ -1,9 +1,10 @@
 // imports
-import potterMovies from "./scripts/movieData.js";
+import { potterMovies, getMovie } from "./scripts/movieData.js";
 import { randomSpell } from "./scripts/spellData.js";
 
 // variables
 const spellContainer = document.getElementById("spellContainer");
+const movieContainer = document.getElementById("movieContainer");
 
 async function getSpell() {
   const theSpell = await randomSpell();
@@ -43,7 +44,6 @@ async function getSpell() {
   const spellIncantation = document.createElement("div");
   spellIncantation.classList.add("spellIncantation");
   const [incantation, prounciation] = spell.incantation.split("(");
-  console.log(incantation, prounciation);
   spellIncantation.innerHTML = `
   <p class="incantation">${incantation}</p>
   <p class="prounciation">(${prounciation}</p>
@@ -91,8 +91,34 @@ async function getSpell() {
 }
 async function getData() {
   const data = await potterMovies();
-  console.log(data);
-}
+  const moviesData = data.data;
 
+  moviesData.forEach((m, index) => {
+    const movie = m.attributes;
+    const movieCard = document.createElement("div");
+    movieCard.classList.add("movieCard");
+    movieCard.id = m.id;
+    const movieYear = movie.release_date.split("-")[0];
+    movieCard.innerHTML = `
+      <div class="movieProfile">
+        <div class="movieTag">Film ${index + 1} </div>
+        <div class="moviePoster">
+          <img src=${movie.poster} alt="${movie.title}">
+        </div>
+      </div>      
+      <div class="movieInfo">
+        <h3>${movie.title}</h3>
+        <span>${movieYear}-${movie.running_time}</span>
+      </div>
+      `;
+    movieContainer.append(movieCard);
+    movieCard.addEventListener("click", () => {
+      movieById(m.id);
+    });
+  });
+}
+async function movieById(id) {
+  const data = await getMovie(id);
+}
 getData();
 getSpell();
