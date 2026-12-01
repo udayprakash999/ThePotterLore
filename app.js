@@ -135,7 +135,9 @@ async function getBooks() {
     bookCard.innerHTML = `
       <div class="bookProfile">
       <div class="bookPoster">
+      <div class="imageDiv">
       <img src=${book.cover} alt="${book.title}">
+      </div>
       </div>
       </div>      
       <div class="bookInfo">
@@ -151,7 +153,10 @@ function generateGallery() {
   for (let i = 1; i <= 12; i++) {
     const posterCard = document.createElement("div");
     posterCard.classList.add("posterCard");
-    posterCard.innerHTML = `<img src=./assets/posters/${i}.jpg id=${i} alt="poster image">`;
+    posterCard.innerHTML = `
+    <div class="imageDiv">
+    <img src=./assets/posters/${i}.jpg id=${i} alt="poster image">
+    </div>`;
 
     posterCard.addEventListener("click", () => {
       downloadImage(i);
@@ -163,10 +168,10 @@ function hboGallery() {
   for (let i = 20; i >= 1; i--) {
     const hboPoster = document.createElement("div");
     hboPoster.classList.add("hboPoster");
-    hboPoster.innerHTML = `<img src=./assets/newPosters/${i}.jpg id=${i} alt="poster image">`;
+    hboPoster.innerHTML = `<div class="imageDiv"><img src=./assets/newPosters/${i}.jpg id=${i} alt="poster image"></div>`;
 
     hboPoster.addEventListener("click", () => {
-      downloadImage(i);
+      downloadHBOImage(i);
     });
     hboPosters.appendChild(hboPoster);
   }
@@ -181,8 +186,18 @@ function downloadImage(id) {
   downloadLink.click();
   document.body.removeChild(downloadLink);
 }
+function downloadHBOImage(id) {
+  const image = `./assets/newPosters/${id}.jpg`;
+  console.log(image);
+  const downloadLink = document.createElement("a");
+  downloadLink.href = image;
+  downloadLink.download = `Poster${id}HP.jpg`;
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+}
 
-loadingAnimation()
+loadingAnimation();
 getMovies();
 getBooks();
 getSpell();

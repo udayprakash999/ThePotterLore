@@ -164,6 +164,7 @@ section.spellSection {
 .moviePoster {
   width: 100%;
   overflow: hidden;
+  background: var(--surface);
 }
 .moviePoster img {
   display: block;
@@ -220,6 +221,7 @@ section.spellSection {
 .bookPoster {
   width: 100%;
   overflow: hidden;
+  background: var(--surface);
 }
 .bookPoster img {
   display: block;
@@ -253,11 +255,13 @@ section.spellSection {
   flex-wrap: wrap;
   width: 90%;
   margin: 0 auto;
+  gap: 1rem;
 }
 #galleryContainer .posterCard{
-  width: 20%;
+  width: 19%;
   padding: 1rem;
   overflow: hidden;
+  background: var(--surface);
 }
 .posterCard img{
   width: 100%;
@@ -293,11 +297,16 @@ section.spellSection {
   flex-wrap: wrap;
   width: 90%;
   margin: 0 auto;
+  gap: 1rem;
+}
+.imageDiv{
+  overflow: hidden;
 }
 #hboPosters .hboPoster{
-  width: 20%;
+  width: 19%;
   padding: 1rem;
   overflow: hidden;
+  background: var(--surface);
 }
 .hboPoster img{
   width: 100%;
