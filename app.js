@@ -1,5 +1,6 @@
 // imports
 import { potterBooks } from "./scripts/bookData.js";
+import loadingAnimation from "./scripts/loading.js";
 import { potterMovies, getMovie } from "./scripts/movieData.js";
 import { randomSpell } from "./scripts/spellData.js";
 
@@ -147,7 +148,7 @@ async function getBooks() {
 }
 
 function generateGallery() {
-  for (let i = 1; i <= 142; i++) {
+  for (let i = 1; i <= 12; i++) {
     const posterCard = document.createElement("div");
     posterCard.classList.add("posterCard");
     posterCard.innerHTML = `<img src=./assets/posters/${i}.jpg id=${i} alt="poster image">`;
@@ -159,7 +160,7 @@ function generateGallery() {
   }
 }
 function hboGallery() {
-  for (let i = 1; i <= 20; i++) {
+  for (let i = 20; i >= 1; i--) {
     const hboPoster = document.createElement("div");
     hboPoster.classList.add("hboPoster");
     hboPoster.innerHTML = `<img src=./assets/newPosters/${i}.jpg id=${i} alt="poster image">`;
@@ -181,6 +182,7 @@ function downloadImage(id) {
   document.body.removeChild(downloadLink);
 }
 
+loadingAnimation()
 getMovies();
 getBooks();
 getSpell();

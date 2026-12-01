@@ -1,8 +1,9 @@
 footer {
   width: 100%;
   height: 100vh;
-  background: radial-gradient(circle,rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url(../assets/footer.jpg);
-  background-size: 100% 100%;
+  background: radial-gradient(circle,rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url(../assets/newTrio.jpg);
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 .footer-content{
@@ -21,4 +22,5 @@ footer {
     text-align: center;
     font-size: 3rem;
     text-shadow: 2px 2px 4px black;
+    color: var(--accent);
 }

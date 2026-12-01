@@ -133,7 +133,7 @@ section.spellSection {
   margin-top: 5vh;
 }
 #movieContainer {
-  width: 100%;
+  width: 90%;
   margin: 0 auto;
   margin-top: 3rem;
   display: flex;
@@ -192,7 +192,7 @@ section.spellSection {
   margin-top: 5vh;
 }
 #bookContainer {
-  width: 100%;
+  width: 90%;
   margin: 0 auto;
   margin-top: 3rem;
   display: flex;
@@ -268,7 +268,23 @@ section.spellSection {
 .posterCard img:hover{
   scale: 1.1;
 }
-
+.galleryCta{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 5rem;
+}
+.galleryBtn{
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: none;
+}
+.galleryBtn:hover{
+  background: var(--accent);
+  color: var(--background);
+}
 
 #hboPosters{
   display: flex;
@@ -287,7 +303,7 @@ section.spellSection {
   width: 100%;
   height: auto;
   transition: all 0.5s ease;
-  aspect-ratio: 2/3;
+  aspect-ratio: 4/5;
 }
 .hboPoster img:hover{
   scale: 1.1;

@@ -1,4 +1,5 @@
-let loadingTimeline = gsap.timeline({
+export default function loadingAnimation(){
+  let loadingTimeline = gsap.timeline({
   delay: 1,
   onComplete: () => {
     document.querySelector("#loading").style.display = "none";
@@ -34,3 +35,5 @@ gsap.to(".loading-snitch", {
   repeat: -1,
   yoyo: true,
 });
+
+}

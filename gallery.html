@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery</title>
+    <link rel="stylesheet" href="./styles/global.css" />
+    <style>
+      body {
+        background: var(--background);
+        color: var(--accent);
+      }
+      header {
+        width: 100%;
+        height: 55vh;
+        display: flex;
+        align-items: center;
+        padding: 0 2rem;
+    }
+      .hero h1 {
+        font-size: 5rem;
+      }
+      .hero h4{
+        font-size: 2rem;
+        font-weight: 300;
+      }
+      #galleryContainer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        width: 90%;
+        margin: 0 auto;
+      }
+      #galleryContainer .posterCard {
+        width: 20%;
+        padding: 1rem;
+        overflow: hidden;
+      }
+      .posterCard img {
+        width: 100%;
+        height: auto;
+        transition: all 0.5s ease;
+        aspect-ratio: 2/3;
+      }
+      .posterCard img:hover {
+        scale: 1.1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hero">
+        <h1>The PotterLore Gallery</h1>
+        <h4>Official Posters from the PotterLore Journey</h4>
+      </div>
+    </header>
+    <main>
+      <div id="galleryContainer"></div>
+    </main>
+    <script>
+      const galleryContainer = document.getElementById("galleryContainer");
+
+      function generateGallery() {
+        for (let i = 1; i <= 142; i++) {
+          const posterCard = document.createElement("div");
+          posterCard.classList.add("posterCard");
+          posterCard.innerHTML = `<img src=./assets/posters/${i}.jpg id=${i} alt="poster image">`;
+
+          posterCard.addEventListener("click", () => {
+            downloadImage(i);
+          });
+          galleryContainer.appendChild(posterCard);
+        }
+      }
+      function downloadImage(id) {
+        const image = `./assets/posters/${id}.jpg`;
+        console.log(image);
+        const downloadLink = document.createElement("a");
+        downloadLink.href = image;
+        downloadLink.download = `Poster${id}HP.jpg`;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+      }
+      generateGallery();
+    </script>
+  </body>
+</html>
