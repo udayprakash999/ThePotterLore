@@ -48,6 +48,10 @@
 - using JS to add downloadable images
 - Parallax animation
 
+# AI Usage
+
+= AI is not used in any way in the process of designing and developing this project.
+
 # Author
 
 **Uday Prakash Gupta**
