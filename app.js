@@ -8,6 +8,7 @@ const spellContainer = document.getElementById("spellContainer");
 const movieContainer = document.getElementById("movieContainer");
 const bookContainer = document.getElementById("bookContainer");
 const galleryContainer = document.getElementById("galleryContainer");
+const hboPosters = document.getElementById("hboPosters");
 
 async function getSpell() {
   const theSpell = await randomSpell();
@@ -157,6 +158,18 @@ function generateGallery() {
     galleryContainer.appendChild(posterCard);
   }
 }
+function hboGallery() {
+  for (let i = 1; i <= 20; i++) {
+    const hboPoster = document.createElement("div");
+    hboPoster.classList.add("hboPoster");
+    hboPoster.innerHTML = `<img src=./assets/newPosters/${i}.jpg id=${i} alt="poster image">`;
+
+    hboPoster.addEventListener("click", () => {
+      downloadImage(i);
+    });
+    hboPosters.appendChild(hboPoster);
+  }
+}
 function downloadImage(id) {
   const image = `./assets/posters/${id}.jpg`;
   console.log(image);
@@ -172,3 +185,4 @@ getMovies();
 getBooks();
 getSpell();
 generateGallery();
+hboGallery();
