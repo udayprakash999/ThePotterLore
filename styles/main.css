@@ -251,6 +251,8 @@ section.spellSection {
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
+  width: 90%;
+  margin: 0 auto;
 }
 #galleryContainer .posterCard{
   width: 20%;
@@ -266,11 +268,15 @@ section.spellSection {
 .posterCard img:hover{
   scale: 1.1;
 }
+
+
 #hboPosters{
   display: flex;
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
+  width: 90%;
+  margin: 0 auto;
 }
 #hboPosters .hboPoster{
   width: 20%;
