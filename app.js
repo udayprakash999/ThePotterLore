@@ -24,9 +24,10 @@ async function getSpell() {
 
   const spellIntro = document.createElement("spellIntro");
   spellIntro.classList.add("spellIntro");
-  spellIntro.innerHTML = `   
-    <h3>${spell.name}</h3>
-    ${spell.creator ? "<p>spell creator</p> " : ""}
+  spellIntro.innerHTML = `
+  <h4>The Spell Lore</h4>   
+    <h2>${spell.name}</h2>
+    ${spell.creator ? `<p>${spell.creator}</p>` : ""}
   `;
 
   const spellCategory = document.createElement("div");
@@ -41,20 +42,18 @@ async function getSpell() {
 
   const spellIncantation = document.createElement("div");
   spellIncantation.classList.add("spellIncantation");
-  const [incantation, prounciation] = spell.incantation
-    .replace(")", "")
-    .split("(");
+  const [incantation, prounciation] = spell.incantation.split("(");
   console.log(incantation, prounciation);
   spellIncantation.innerHTML = `
-  <h4>${incantation}</h4>
-  <p>${prounciation}</p>
+  <p class="incantation">${incantation}</p>
+  <p class="prounciation">(${prounciation}</p>
   `;
 
   const spellEffect = document.createElement("div");
   spellEffect.classList.add("spellEffect");
   spellEffect.innerHTML = `
   <h3>Spell Effect</h3>
-  <h5>${spell.effect}</h5>
+  <p>${spell.effect}</p>
   `;
 
   const spellInfo = document.createElement("div");
@@ -71,13 +70,13 @@ async function getSpell() {
   if (spell.hand) {
     const spellHand = document.createElement("span");
     spellHand.innerHTML = `
-    <p>${spell.hand}`;
+    <p>Hand: ${spell.hand}`;
     spellInfo.append(spellHand);
   }
 
   const spellLink = document.createElement("div");
-  spellLink.classList.add("spellDiv");
-  spellLink.innerHTML = `<a href="${spell.wiki}" target="_blank">Check Out The Lore</a>`;
+  spellLink.classList.add("spellLink");
+  spellLink.innerHTML = `<a href="${spell.wiki}" target="_blank">Check Out The Lore →</a>`;
 
   spellData.append(
     spellIntro,

@@ -1,13 +1,103 @@
 main {
   width: 100%;
-  min-height: 200vh;
 }
+
+/* Spell Section */
 section.spellSection {
   width: 100%;
   height: 80vh;
-  background: azure;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: red;
+}
+#spellContainer {
+  width: 80%;
+  height: 90%;
+  border: 1px solid var(--accent);
+  padding: 1rem;
+}
+.spellWrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.spellProfile {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spellData {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+.spellIntro {
+  width: 100%;
+}
+.spellIntro h4 {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.spellIntro h2 {
+  font-size: 3rem;
+  color: var(--accent);
+  font-family: var(--magic);
+  font-weight: 400;
+}
+.spellIntro p {
+  font-size: 1rem;
+}
+.spellCategory {
+  display: flex;
+  gap: 1rem;
+}
+.spellTag {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.spellIncantation .incantation {
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-family: var(--magic);
+  font-weight: 300;
+}
+.spellIncantation .prounciation {
+  color: var(--muted);
+  font-weight: 300;
+}
+.spellEffect,
+.spellInfo {
+  border-top: 1px solid var(--muted);
+  padding: 1.5rem 0;
+}
+.spellEffect h3 {
+  font-weight: 300;
+}
+.spellInfo {
+  padding-right: 3rem;
+  display: flex;
+  justify-content: space-between;
+}
+.spellInfo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.spellInfo .dot {
+  background-color: var(--accent);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+.spellLink {
+  font-family: var(--magic);
+  color: var(--accent);
 }
