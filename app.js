@@ -120,9 +120,35 @@ async function getMovies() {
     });
   });
 }
-async function movieById(id) {
-  const data = await getMovie(id);
-}
+// async function movieById(id) {
+//   const data = await getMovie(id);
+//   console.log(data);
+//   const movieData = data.data.attributes;
+//   const movieModal = document.createElement("div");
+//   movieModal.classList.add("movieModal", "active");
+//   movieModal.innerHTML = `
+//  <div class="movieProfile">
+//               <img src="${movieData.poster}" alt="${movieData.title}">
+//             </div>
+//             <div class="movieData">
+//               <div class="movieInfo">
+//                 <h2>${movieData.title}</h2>
+//                 <h4>Directed by: ${movieData.dierectors}</h4>
+//                 <p>Summary: ${movieData.summary}</p>
+
+//               </div>
+//               <div class="movieDetails">
+//                 <span>Rating: ${movieData.rating}</span>
+//                 <span>${movieData.running_time}</span>
+//                 <span>Distributor: ${movieData.distributors[0]}</span>
+//                 </div>
+//                 <div class="movieMoney">
+//                 <span>Box Office: ${movieData.box_office}</span>
+//                 <span>Budget: ${movieData.budget}</span>
+//               </div>
+//             </div>
+//   `;
+// }
 async function getBooks() {
   const data = await potterBooks();
   const booksData = data.data;
