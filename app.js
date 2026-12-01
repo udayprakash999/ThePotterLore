@@ -1,10 +1,12 @@
 // imports
+import { potterBooks } from "./scripts/bookData.js";
 import { potterMovies, getMovie } from "./scripts/movieData.js";
 import { randomSpell } from "./scripts/spellData.js";
 
 // variables
 const spellContainer = document.getElementById("spellContainer");
 const movieContainer = document.getElementById("movieContainer");
+const bookContainer = document.getElementById("bookContainer");
 
 async function getSpell() {
   const theSpell = await randomSpell();
@@ -89,7 +91,7 @@ async function getSpell() {
   spellWrapper.append(spellProfile, spellData);
   spellContainer.appendChild(spellWrapper);
 }
-async function getData() {
+async function getMovies() {
   const data = await potterMovies();
   const moviesData = data.data;
 
@@ -120,5 +122,30 @@ async function getData() {
 async function movieById(id) {
   const data = await getMovie(id);
 }
-getData();
+async function getBooks() {
+  const data = await potterBooks();
+  const booksData = data.data;
+
+  booksData.forEach((b, index) => {
+    const book = b.attributes;
+    console.log(book);
+    const bookCard = document.createElement("div");
+    bookCard.classList.add("bookCard");
+    bookCard.id = b.id;
+    bookCard.innerHTML = `
+      <div class="bookProfile">
+      <div class="bookPoster">
+      <img src=${book.cover} alt="${book.title}">
+      </div>
+      </div>      
+      <div class="bookInfo">
+      <div class="bookTag">Volume ${index + 1} </div>
+        <h3>${book.title}</h3>
+      </div>
+      `;
+    bookContainer.append(bookCard);
+  });
+}
+getMovies();
+getBooks();
 getSpell();
