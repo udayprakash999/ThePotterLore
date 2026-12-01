@@ -7,10 +7,10 @@ import { randomSpell } from "./scripts/spellData.js";
 const spellContainer = document.getElementById("spellContainer");
 const movieContainer = document.getElementById("movieContainer");
 const bookContainer = document.getElementById("bookContainer");
+const galleryContainer = document.getElementById("galleryContainer");
 
 async function getSpell() {
   const theSpell = await randomSpell();
-  console.log(theSpell);
   const spell = theSpell.attributes;
 
   const spellWrapper = document.createElement("div");
@@ -28,7 +28,6 @@ async function getSpell() {
   const spellIntro = document.createElement("spellIntro");
   spellIntro.classList.add("spellIntro");
   spellIntro.innerHTML = `
-  <h4>The Spell Lore</h4>   
     <h2>${spell.name}</h2>
     ${spell.creator ? `<p>${spell.creator}</p>` : ""}
   `;
@@ -128,7 +127,6 @@ async function getBooks() {
 
   booksData.forEach((b, index) => {
     const book = b.attributes;
-    console.log(book);
     const bookCard = document.createElement("div");
     bookCard.classList.add("bookCard");
     bookCard.id = b.id;
@@ -146,6 +144,18 @@ async function getBooks() {
     bookContainer.append(bookCard);
   });
 }
+
+function generateGallery() {
+  for (let i = 1; i <= 145; i++) {
+    const posterCard = document.createElement("div");
+    posterCard.classList.add("posterCard");
+    posterCard.innerHTML = `<img src=./assets/posters/${i}.jpg id=${i} alt="poster image">`;
+    galleryContainer.appendChild(posterCard);
+  }
+}
+
+
 getMovies();
 getBooks();
 getSpell();
+generateGallery();
