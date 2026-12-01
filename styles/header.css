@@ -35,19 +35,25 @@ header {
   font-size: 5rem;
   line-height: 1.1;
   text-shadow: 2px 2px 4px black;
+  color: var(--accent);
 }
 .hero h1 span {
   font-size: 5.5rem;
 }
 
 .hero-items {
-  width: 100%;
+  right: 10%;
   height: 100%;
   position: absolute;
   z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
-.items-wrapper {
-  position: relative;
-  width: 100%;
+.cover-image{
+  height: 75%;
+}
+.cover-image img{
+  width: auto;
   height: 100%;
 }

@@ -18,3 +18,7 @@ nav {
   height: 100%;
   width: auto;
 }
+.navbar{
+  display: flex;
+  gap: 1rem;
+}
