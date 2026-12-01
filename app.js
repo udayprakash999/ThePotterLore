@@ -146,14 +146,27 @@ async function getBooks() {
 }
 
 function generateGallery() {
-  for (let i = 1; i <= 145; i++) {
+  for (let i = 1; i <= 142; i++) {
     const posterCard = document.createElement("div");
     posterCard.classList.add("posterCard");
     posterCard.innerHTML = `<img src=./assets/posters/${i}.jpg id=${i} alt="poster image">`;
+
+    posterCard.addEventListener("click", () => {
+      downloadImage(i);
+    });
     galleryContainer.appendChild(posterCard);
   }
 }
-
+function downloadImage(id) {
+  const image = `./assets/posters/${id}.jpg`;
+  console.log(image);
+  const downloadLink = document.createElement("a");
+  downloadLink.href = image;
+  downloadLink.download = `Poster${id}HP.jpg`;
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+}
 
 getMovies();
 getBooks();

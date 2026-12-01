@@ -249,11 +249,11 @@ section.spellSection {
 #galleryContainer{
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 #galleryContainer .posterCard{
-  width: 15%;
+  width: 20%;
   padding: 1rem;
   overflow: hidden;
 }
@@ -261,7 +261,7 @@ section.spellSection {
   width: 100%;
   height: auto;
   transition: all 0.5s ease;
-  aspect-ratio: 9/16;
+  aspect-ratio: 2/3;
 }
 .posterCard img:hover{
   scale: 1.1;
