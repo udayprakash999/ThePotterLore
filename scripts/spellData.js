@@ -5,7 +5,7 @@ async function randomSpell() {
     const result = await response.json();
     const spells = result.data;
     const filteredSpells = spells.filter(
-      (spell) => spell.attributes.incantation && spell.attributes.light,
+      (spell) => spell.attributes.incantation && spell.attributes.image,
     );
     const randomSpell = filteredSpells.length
       ? filteredSpells[Math.round(Math.random() * filteredSpells.length)]
