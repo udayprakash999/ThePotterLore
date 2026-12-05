@@ -50,7 +50,11 @@
 
 # AI Usage
 
-= AI is not used in any way in the process of designing and developing this project.
+AI is not used in any way in the process of designing and developing this project.
+
+# Discalimer
+
+This project is a fan made website and not affiliated with WB studios or any other crew associated with the movie.
 
 # Author
 
